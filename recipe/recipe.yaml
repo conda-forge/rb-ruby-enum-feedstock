@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: ruby-enum
+  version: "1.2.1"
+  ruby_min: "3.3"
+
+package:
+  name: rb-ruby-enum
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: c8e2e88479b0d23b5f117f0ed96739ccf8abfd9be1bb5902eecd3c0200a1f3aa
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/ruby-enum.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r ruby-enum -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r ruby-enum -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/ruby-enum
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE.md
+  summary: Enum-like behavior for Ruby.
+  documentation: https://www.rubydoc.info/gems/ruby-enum
+  repository: https://github.com/dblock/ruby-enum
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - conda-forge/ruby
